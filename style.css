@@ -605,3 +605,27 @@ body.paybar-on .toast { bottom: calc(100px + env(safe-area-inset-bottom)); }
   .js [data-reveal] { opacity: 1; transform: none; }
   .js .how__line { clip-path: none; }
 }
+
+/* sound on/off */
+.sound { width: 40px; height: 40px; border-radius: 50%; border: 0; background: transparent; display: grid; place-items: center; cursor: pointer; color: var(--navy); margin-left: -12px;
+  transition: background-color 250ms, transform 250ms var(--ease); }
+.sound:hover { background: rgb(45 58 71 / .08); transform: translateY(-2px); }
+.sound:active { transform: scale(.92); }
+.sound svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.sound .s-body { fill: currentColor; }
+.sound .s-off { display: none; }
+.sound[aria-pressed="false"] .s-on { display: none; }
+.sound[aria-pressed="false"] .s-off { display: block; }
+.sound[aria-pressed="false"] { color: var(--muted); }
+
+/* sound button: top bar on bigger screens, a row in the phone menu */
+.sound--sheet { display: none; }
+.sound .s-txt-off, .sound .s-txt-on { display: none; }
+@media (max-width: 899px) {
+  .nav__bar > .sound { display: none; }
+  .sound--sheet { display: inline-flex; width: auto; height: 48px; gap: 10px; padding: 0 18px; margin: 24px 0 0; border-radius: 999px; background: var(--cream-2); font: 500 16px/1 var(--f-text); }
+  .sound--sheet[aria-pressed="true"] .s-txt-on, .sound--sheet[aria-pressed="false"] .s-txt-off { display: inline; }
+}
+
+/* phone menu: the blurred bar would shrink the fixed menu to the bar, so drop the blur while it is open */
+.nav:has(.sheet:not([hidden])) { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--cream); }

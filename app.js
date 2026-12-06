@@ -50,6 +50,36 @@
   const toast = msg => { toastEl.textContent = msg; toastEl.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove("show"), 2600); };
 
   /* =====================================================================================
+     SOUNDS: made in the browser (no sound files). Only after a tap, never on their own.
+     ===================================================================================== */
+  const Snd = (() => {
+    let ctx = null, on = S.sounds !== false;
+    try { const v = localStorage.getItem("ml-sound"); if (v != null) on = v === "1"; } catch (e) {}
+    const btns = $$(".sound");
+    const paint = () => btns.forEach(btn => { btn.setAttribute("aria-pressed", String(on)); btn.setAttribute("aria-label", on ? "Sounds on. Turn sounds off" : "Sounds off. Turn sounds on"); });
+    if (S.sounds === false) btns.forEach(b => b.remove()); else paint();
+    const ac = () => {
+      if (!on) return null;
+      if (!ctx) { const A = window.AudioContext || window.webkitAudioContext; if (!A) return null; ctx = new A(); }
+      if (ctx.state === "suspended") ctx.resume();
+      return ctx;
+    };
+    const env = (c, node, t, peak, dur) => { const g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); node.connect(g); g.connect(c.destination); return g; };
+    const tone = (freq, dur, type = "sine", peak = 0.08, delay = 0, to = null) => {
+      const c = ac(); if (!c) return; const t = c.currentTime + delay;
+      const o = c.createOscillator(); o.type = type; o.frequency.setValueAtTime(freq, t); if (to) o.frequency.exponentialRampToValueAtTime(to, t + dur);
+      env(c, o, t, peak, dur); o.start(t); o.stop(t + dur + 0.05);
+    };
+    return {
+      tick() { tone(1250, 0.05, "sine", 0.035); },
+      boop() { tone(520, 0.16, "triangle", 0.06, 0, 780); },
+      chime() { [784, 988, 1319, 1568].forEach((f, i) => tone(f, 0.5, "triangle", 0.07, i * 0.09)); },
+      toggle() { on = !on; try { localStorage.setItem("ml-sound", on ? "1" : "0"); } catch (e) {} paint(); if (on) { tone(660, 0.12, "triangle", 0.06); tone(990, 0.16, "triangle", 0.06, 0.08); } }
+    };
+  })();
+  $$(".sound").forEach(b => b.addEventListener("click", () => Snd.toggle()));
+
+  /* =====================================================================================
      HERO: flavour scenes
      ===================================================================================== */
   const hero = $(".hero");
@@ -70,7 +100,7 @@
 
   scenes.forEach((sc, i) => {
     const b = h(`<button class="flavour" type="button" aria-pressed="false" style="--sw:${sc.ink}"><span class="flavour__dot"></span>${esc(sc.flavour)}</button>`);
-    b.addEventListener("click", () => { show(i); restart(); });
+    b.addEventListener("click", () => { if (i !== cur) Snd.boop(); show(i); restart(); });
     flavBox.append(b);
   });
 
@@ -264,7 +294,7 @@
         <div class="card__foot"><span class="price">${rs(m.price)}${unit(m)}</span>
           <button class="link-btn" type="button">Order this cake ${arrow}</button></div>
       </div></article>`);
-    $("button", c).addEventListener("click", () => orderMenu(m));
+    $("button", c).addEventListener("click", () => { Snd.tick(); orderMenu(m); });
     return c;
   }
 
@@ -289,7 +319,7 @@
       b.addEventListener("click", () => {
         $$(".tab", box).forEach(t => t.setAttribute("aria-selected", String(t === b)));
         move(b); b.scrollIntoView({ block: "nearest", inline: "center", behavior: reduce ? "auto" : "smooth" });
-        onPick(n);
+        Snd.tick(); onPick(n);
       });
       box.append(b);
     });
@@ -369,7 +399,7 @@
         <span class="design__code">${esc(d.code)}</span>
         <div class="design__body"><h3 class="design__name">${esc(d.name)}</h3><span class="design__add">${esc(d.collection)} · design + ${rs(d.add)}</span>
           <button class="design__use" type="button">Use this design</button></div></article>`);
-      $("button", c).addEventListener("click", () => useDesign(d));
+      $("button", c).addEventListener("click", () => { Snd.tick(); useDesign(d); });
       g.append(c);
     });
   }
@@ -663,6 +693,7 @@
     const lines = rows().map(([k, v]) => `• ${k}: ${v}`);
     let msg = `Hello ${S.name}! I'd like to order:\n\n${lines.join("\n")}\n\nTotal: ${rs(price())}${isFrom() ? " (starting price, please confirm)" : ""}`;
     if (st.modes.photo && !st.menu) msg += `\n\n📷 I'll send my design photo next.`;
+    Snd.chime();
     window.open(waLink(msg), "_blank", "noopener");
     toast("WhatsApp is opening with your order. Press send there.");
   }
@@ -675,6 +706,7 @@
     if (g) { const i = +g.dataset.go; const vis = visibleSteps(); if (vis.indexOf(i) < vis.indexOf(step) || [...vis.slice(0, vis.indexOf(i))].every(x => check(STEPS[x].id))) { step = i; render(i > step ? "" : "back"); } return; }
     const b = e.target.closest("[data-k], [data-act], [data-design], [data-hint]");
     if (!b) return;
+    Snd.tick();
     if (b.dataset.hint) { const ta = $("#f-desc"); ta.value = (ta.value.trim() ? ta.value.trimEnd() + "\n" : "") + b.dataset.hint + ": "; st.describe = ta.value; ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); summary(); return; }
     if (b.dataset.design) { st.design = S.designs.find(d => d.code === b.dataset.design); render(); return; }
     const a = b.dataset.act;
@@ -710,9 +742,9 @@
     summary();
   });
   form.addEventListener("change", e => { if (e.target.dataset.in === "eggless") { st.eggless = e.target.checked; summary(); } });
-  nextBtn.addEventListener("click", () => move(1));
-  backBtn.addEventListener("click", () => move(-1));
-  payBtn.addEventListener("click", () => move(1));
+  nextBtn.addEventListener("click", () => { Snd.tick(); move(1); });
+  backBtn.addEventListener("click", () => { Snd.tick(); move(-1); });
+  payBtn.addEventListener("click", () => { Snd.tick(); move(1); });
   $("[data-send]").addEventListener("click", send);
   $("[data-reset]").addEventListener("click", () => { resetOrder(); go(0); toast("Order cleared."); });
 

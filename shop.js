@@ -9,6 +9,7 @@ window.SHOP = {
   town: "",                    // the seller's town, e.g. "Negombo"; leave "" to show no town anywhere
   // WhatsApp number that receives orders: country code + number, no "+" or spaces
   whatsapp: "94728728483",
+  sounds: true,                // soft tick and chime sounds on taps (visitors can turn them off)
   // Facebook page: the reviews button, the menu and the footer link here
   facebook: "https://web.facebook.com/people/Signboard-Websites/61596512963866/",
   leadDays: 2,                 // earliest order date = today + this many days
