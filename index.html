@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mellora Cakes, home-made cakes baked to order</title>
+<meta name="description" content="Home-made cakes, wedding cakes and cupcakes baked to order. Choose a cake or design your own, see the price, and send the order on WhatsApp.">
+<meta name="theme-color" content="#FFF7E6">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..700&family=Outfit:wght@400;500;600&family=Noto+Sans+Sinhala:wght@500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="preload" as="image" href="img/hero-chocolate.webp" imagesrcset="img/hero-chocolate-560.webp 560w, img/hero-chocolate.webp 900w" imagesizes="(max-width: 700px) 86vw, 46vw">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.replace('no-js','js')</script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to the cakes</a>
+
+<div class="topbar">
+  <p><span data-t="leadDays">Order 2 days ahead</span><i aria-hidden="true"></i><span>Eggless on request</span><i aria-hidden="true"></i><span data-t="deliveryShort">Delivery in town</span></p>
+</div>
+
+<header class="nav" id="nav">
+  <div class="wrap nav__bar">
+    <a class="logo" href="#top" aria-label="Mellora Cakes, back to the top">
+      <img class="logo__badge" src="img/logo-badge.png" alt="" width="220" height="218"><img class="logo__word" src="img/logo-word.png" alt="Mellora Cakes" width="640" height="225">
+    </a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="#menu">Menu</a><a href="#designs">Designs</a><a href="#reviews">Reviews</a><a href="#order">Order</a><a href="#about">About</a>
+    </nav>
+    <a class="nav__fb" href="#" data-fb aria-label="Our Facebook page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21z"/></svg></a>
+    <a class="btn btn--small nav__cta" href="#order">Order a cake</a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Open the menu"><span></span><span></span></button>
+  </div>
+  <div class="sheet" id="sheet" hidden>
+    <nav aria-label="Main, phone">
+      <a href="#menu">Menu</a><a href="#designs">Designs</a><a href="#reviews">Reviews</a><a href="#order">Order a cake</a><a href="#about">About</a><a href="#faq">Delivery and questions</a><a href="#" data-fb>Facebook</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- 1. HERO: flavour scenes, switched every few seconds or by tapping a flavour -->
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="hero__stage" aria-hidden="true">
+    <p class="hero__word"></p>
+    <div class="hero__floats"></div>
+    <div class="hero__cake"></div>
+  </div>
+  <div class="wrap hero__ui">
+    <div class="hero__copy">
+      <p class="eyebrow"><span class="dot"></span><span data-t="eyebrow">Home bakery</span></p>
+      <h1 id="hero-title" data-t="heroTitle">Home-made cakes, baked to order</h1>
+      <p class="hero__lead" data-t="heroLead"></p>
+      <div class="hero__actions">
+        <a class="btn" href="#order" data-hero-order>Order a cake</a>
+        <a class="btn btn--ghost" href="#menu">See the menu</a>
+      </div>
+    </div>
+    <div class="hero__switch">
+      <p class="hero__price" aria-live="polite"><span data-hero-flavour>Chocolate</span> cake from <b data-hero-from>Rs 4,250</b> a kg</p>
+      <div class="flavours" role="group" aria-label="Flavours"></div>
+      <button class="hero__pause" type="button" aria-label="Pause the flavour slideshow" aria-pressed="false">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="i-play" d="M4 2.5l9 5.5-9 5.5z"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- 2. TRUST STRIP -->
+<section class="strip" aria-label="Why order here">
+  <div class="strip__track">
+    <ul class="strip__list">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c4 3 6 6 6 9a6 6 0 0 1-12 0c0-3 2-6 6-9z"/></svg>Baked fresh for your date</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Eggless on request</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7"/></svg>Price shown before you order</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l1.3-3.8A7.5 7.5 0 1 1 9 18.2z"/></svg>Orders straight to WhatsApp</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg><span data-t="deliveryShort">Delivery in town</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 9.7l5.4-.8z"/></svg>Your own design, made to order</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 3. BESTSELLERS -->
+<section class="section best" id="best" aria-labelledby="best-title">
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <p class="eyebrow">Most ordered</p>
+      <h2 id="best-title">Our bestsellers</h2>
+    </div>
+    <div class="best__grid"></div>
+  </div>
+</section>
+
+<!-- 4. MENU BY COLLECTION -->
+<section class="section menu" id="menu" aria-labelledby="menu-title">
+  <div class="wrap">
+    <div class="head head--row" data-reveal>
+      <div>
+        <p class="eyebrow">The menu</p>
+        <h2 id="menu-title">Cakes and cupcakes</h2>
+      </div>
+      <p class="head__note">Prices are for 1 kg, or for the box. Tap a cake to order it.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Menu collections" data-tabs="menu"></div>
+  </div>
+  <div class="rail" id="menu-rail" aria-label="Cakes, moving slowly. Touch or hover to stop.">
+    <div class="rail__track" id="menu-grid"></div>
+  </div>
+</section>
+
+<!-- 5. DESIGNS: the baker's own design photos -->
+<section class="section designs" id="designs" aria-labelledby="designs-title">
+  <div class="wrap">
+    <div class="head head--row" data-reveal>
+      <div>
+        <p class="eyebrow">Design book</p>
+        <h2 id="designs-title">Designs we have made</h2>
+      </div>
+      <p class="head__note">Pick a design and we make it in your size and flavour. The design price is added to the cake.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Design collections" data-tabs="designs"></div>
+    <div class="designs__grid" id="designs-grid"></div>
+  </div>
+</section>
+
+<!-- 5b. REVIEWS from the seller's Facebook page -->
+<section class="section reviews" id="reviews" aria-labelledby="reviews-title">
+  <div class="wrap">
+    <div class="head head--row" data-reveal>
+      <div>
+        <p class="eyebrow">From our Facebook page</p>
+        <h2 id="reviews-title">What customers say</h2>
+      </div>
+      <a class="btn btn--ghost reviews__fb" href="#" data-fb>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21z"/></svg>
+        See all reviews on Facebook
+      </a>
+    </div>
+    <p class="reviews__sample" hidden>Sample reviews. Your real Facebook reviews go here.</p>
+    <div class="reviews__grid"></div>
+  </div>
+</section>
+
+<!-- 6. ORDER FORM with live price, sent to WhatsApp -->
+<section class="section order" id="order" aria-labelledby="order-title">
+  <div class="wrap">
+    <div class="head head--row" data-reveal>
+      <div>
+        <p class="eyebrow">Build your order</p>
+        <h2 id="order-title">Design your cake</h2>
+      </div>
+      <p class="head__note">Six short steps. The price changes as you choose, and the order opens in WhatsApp ready to send.</p>
+    </div>
+
+    <div class="builder">
+      <form class="builder__panel" novalidate>
+        <ol class="progress" aria-label="Steps"></ol>
+        <div class="builder__steps" aria-live="polite"></div>
+        <p class="builder__err" role="alert"></p>
+        <div class="builder__nav">
+          <button class="btn btn--ghost" type="button" data-back>Back</button>
+          <button class="btn" type="button" data-next>Next</button>
+        </div>
+      </form>
+
+      <aside class="summary" aria-label="Your order">
+        <div class="summary__top">
+          <p class="summary__label">Your order</p>
+          <button class="summary__reset" type="button" data-reset>Start again</button>
+        </div>
+        <dl class="summary__rows"></dl>
+        <div class="summary__total">
+          <span>Total</span>
+          <strong class="summary__price" data-total>Rs 0</strong>
+        </div>
+        <p class="summary__note" data-total-note></p>
+        <button class="btn btn--wa summary__send" type="button" data-send>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
+          Review and send
+        </button>
+      </aside>
+    </div>
+  </div>
+
+  <!-- phone: the total stays on screen while the customer builds -->
+  <div class="paybar" aria-hidden="true">
+    <div><span class="paybar__label">Total</span><strong data-total>Rs 0</strong></div>
+    <button class="btn btn--small" type="button" data-paybar tabindex="-1">Next</button>
+  </div>
+</section>
+
+<!-- 7. HOW ORDERING WORKS -->
+<section class="section how" id="how" aria-labelledby="how-title">
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <p class="eyebrow">Ordering</p>
+      <h2 id="how-title">How ordering works</h2>
+    </div>
+    <ol class="how__steps">
+      <li data-reveal><span class="how__num">1</span><h3>Choose or design</h3><p>Pick a menu cake, a design from our book, or describe the cake you want.</p></li>
+      <li data-reveal><span class="how__num">2</span><h3>Send on WhatsApp</h3><p>Your order opens in WhatsApp with every detail and the price. Press send.</p></li>
+      <li data-reveal><span class="how__num">3</span><h3>Confirm with the advance</h3><p data-t="advanceStep">We reply to confirm, and a 50% advance books your date.</p></li>
+      <li data-reveal><span class="how__num">4</span><h3>Pickup or delivery</h3><p>Collect it fresh on the day, or we deliver it to your door.</p></li>
+    </ol>
+    <svg class="how__line" viewBox="0 0 1000 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10 C 125 -2, 250 22, 375 10 S 625 -2, 750 10 S 925 22, 1000 10"/></svg>
+  </div>
+</section>
+
+<!-- 8. ABOUT THE BAKER -->
+<section class="section about" id="about" aria-labelledby="about-title">
+  <div class="wrap about__grid">
+    <div class="about__photos" data-reveal>
+      <figure class="about__photo"><img data-baker="photo" src="img/baker-1.webp" alt="" width="720" height="900" loading="lazy" decoding="async"></figure>
+      <figure class="about__photo about__photo--small"><img data-baker="photo2" src="img/baker-2.webp" alt="" width="900" height="900" loading="lazy" decoding="async"></figure>
+      <svg class="about__badge" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="ring" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs><circle cx="60" cy="60" r="58"/><text><textPath href="#ring">MADE BY HAND · BAKED TO ORDER · </textPath></text><path class="about__heart" d="M60 72s-12-7.5-12-15a6.5 6.5 0 0 1 12-3.4A6.5 6.5 0 0 1 72 57c0 7.5-12 15-12 15z"/></svg>
+    </div>
+    <div class="about__text" data-reveal>
+      <p class="eyebrow">The baker</p>
+      <h2 id="about-title" data-baker="title">Hi, I'm Dilini. I bake every cake myself.</h2>
+      <div class="about__story" data-baker="story"></div>
+      <ul class="about__facts">
+        <li><strong>To order</strong><span>Nothing sits in a fridge waiting</span></li>
+        <li><strong>By hand</strong><span>Piped and decorated one by one</span></li>
+        <li><strong>Eggless</strong><span>On most cakes and all cupcakes</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 9. DELIVERY AND QUESTIONS -->
+<section class="section faq" id="faq" aria-labelledby="faq-title">
+  <div class="wrap faq__grid">
+    <div class="faq__info" data-reveal>
+      <p class="eyebrow">Delivery</p>
+      <h2 id="faq-title">Delivery and questions</h2>
+      <dl class="info">
+        <div><dt>Delivery</dt><dd data-t="deliveryArea"></dd></div>
+        <div><dt>Charge</dt><dd data-t="deliveryNote"></dd></div>
+        <div><dt>Pickup</dt><dd data-t="hours"></dd></div>
+        <div><dt>Order ahead</dt><dd data-t="leadLong"></dd></div>
+      </dl>
+    </div>
+    <div class="faq__list" data-reveal></div>
+  </div>
+</section>
+
+<!-- 10. FINAL CALL -->
+<section class="final" aria-labelledby="final-title">
+  <div class="wrap final__inner">
+    <p class="final__si" lang="si">ඔබේ විශේෂ දවසට, ඔබ කැමතිම කේක් එක.</p>
+    <h2 id="final-title">Your cake, made for your day</h2>
+    <div class="final__actions">
+      <a class="btn btn--light" href="#order">Design your cake</a>
+      <a class="btn btn--line" href="#" data-wa-chat>Chat on WhatsApp</a>
+    </div>
+    <a class="final__fb" href="#" data-fb><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21z"/></svg>Follow us on Facebook</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <svg class="footer__art" viewBox="0 -40 300 470" aria-hidden="true" focusable="false">
+      <g class="fa">
+        <path class="fa-fill" d="M15 360v70h270v-70"/><ellipse class="fa-fill" cx="150" cy="360" rx="135" ry="24"/>
+        <path d="M35 392c-2 10 2 22 0 34M58 396c3 9-1 20 1 32M82 398c-2 10 2 20 0 30M106 400c3 9-1 19 1 28M250 393c2 10-2 22 0 34M226 397c-3 9 1 20-1 31M202 399c2 10-2 20 0 29"/>
+        <path class="fa-fill" d="M50 255v90a100 20 0 0 0 200 0v-90"/><ellipse class="fa-fill" cx="150" cy="255" rx="100" ry="20"/>
+        <path d="M66 282c-2 14 2 30 0 44M84 286c3 13-1 28 1 42M102 288c-2 13 2 27 0 40"/>
+        <path class="fa-fill" d="M80 150v90a70 16 0 0 0 140 0v-90"/><ellipse class="fa-fill" cx="150" cy="150" rx="70" ry="16"/>
+        <g transform="translate(150 134) scale(1.7) translate(-150 -134)"><path d="M150 134c0-8-1-14 2-24"/>
+        <path d="M151 122c8-9 20-11 28-6-6 9-18 12-28 6zM149 116c-7-8-18-10-25-5 6 8 17 10 25 5z"/>
+        <path d="M152 106c-16 2-26-9-22-22 4-12 20-16 30-8 9 8 6 22-5 25-9 2-15-5-12-12 2-6 10-7 13-2"/>
+        <path d="M130 90c-6-8-4-18 6-22M170 78c8 4 10 14 4 22"/></g>
+        <g transform="translate(226 286)"><ellipse rx="7" ry="12" transform="rotate(0) translate(0 -13)"/><ellipse rx="7" ry="12" transform="rotate(72) translate(0 -13)"/><ellipse rx="7" ry="12" transform="rotate(144) translate(0 -13)"/><ellipse rx="7" ry="12" transform="rotate(216) translate(0 -13)"/><ellipse rx="7" ry="12" transform="rotate(288) translate(0 -13)"/><circle r="5"/></g>
+        <path d="M232 302c6 18 4 34 18 46M244 326c8-6 18-4 22 2-8 6-17 5-22-2zM240 340c-9-1-15 5-15 12 8 0 14-5 15-12z"/>
+      </g>
+    </svg>
+  <div class="wrap footer__grid">
+    <div class="footer__brand">
+      <a class="logo logo--footer" href="#top" aria-label="Mellora Cakes, back to the top">
+        <img class="logo__badge" src="img/logo-badge-light.png" alt="" width="220" height="218"><img class="logo__word" src="img/logo-word-light.png" alt="Mellora Cakes" width="640" height="225">
+      </a>
+      <p class="footer__line" data-t="footerLine">Home-made cakes, baked to order</p>
+    </div>
+    <nav class="footer__links" aria-label="Footer">
+      <a href="#menu">Menu</a><a href="#designs">Designs</a><a href="#reviews">Reviews</a><a href="#order">Order a cake</a><a href="#faq">Delivery</a><a href="#" data-fb>Facebook</a>
+    </nav>
+    <div class="footer__meta">
+      <p data-t="hours"></p>
+      <p><a href="credits.html">Photo credits</a> · <a href="#" data-signboard>Website by Signboard</a></p>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="#" data-wa-chat aria-label="Chat with us on WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
+</a>
+
+<div class="toast" role="status" aria-live="polite"></div>
+
+<!-- order review: shown before anything goes to WhatsApp -->
+<dialog class="review" aria-labelledby="review-title">
+  <div class="review__box">
+    <div class="review__head">
+      <div>
+        <p class="eyebrow">Check your order</p>
+        <h2 id="review-title">Is everything right?</h2>
+      </div>
+      <button class="review__x" type="button" data-review-close aria-label="Close and keep editing">×</button>
+    </div>
+    <dl class="review__rows"></dl>
+    <div class="review__total"><span>Total</span><strong data-review-total>Rs 0</strong></div>
+    <p class="review__note" data-review-note></p>
+    <div class="review__actions">
+      <button class="btn btn--ghost" type="button" data-review-close>Edit the order</button>
+      <button class="btn btn--wa" type="button" data-review-send>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
+        Send on WhatsApp
+      </button>
+    </div>
+  </div>
+</dialog>
+
+<script src="shop.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
